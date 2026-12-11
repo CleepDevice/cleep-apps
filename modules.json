@@ -30,10 +30,10 @@
     },
     "audio": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "APPLICATION",
-      "changelog": "## [2.2.1]\n\n### Fixed\n- Repair unit test after security hardening",
-      "compat": "cleep<=0.1.4",
-      "confidence": 9.8,
+      "changelog": "## [3.0.0] - 2026-12-06\n\n### Fixed\n- Repair unit test after security hardening\n- Allow `None` volumes in `set_volumes` (playback-only devices no longer fail validation)\n- Skip ALSA volume update when playback is `None` in bcm2835/USB drivers\n- Harden `select_device` restore when enabling the new driver fails\n- Fix typo in select-device error message\n- Drop blocking `sleep(5)` in `test_recording` (resource grant is async; sleep did not wait for completion)\n- Hide capture volume / test-recording controls when capture is unavailable\n- Match bcm2835 card names with `re.search` (ALSA desc may not start with the chip name)\n\n### Changed\n- Call `raspberry_pi_infos()` once during `_configure` (was probed three times)\n- Frontend: align `config-select` with primitive driver-name values and modern init/watch patterns\n- Frontend: merge playback + capture device lists in the device selector\n- USB driver: drop PulseAudio install; manage `snd-usb-audio` via CleepAudio blacklist\n- USB driver: use AudioDriver.refresh_card_name() on enable/config (USB hotplug)\n- USB driver: broader USB/UAC card detection and more resilient volume control/pattern selection\n- Add black/isort pre-commit hooks (same setup as cleepapp-system)\n- Raise backend unit-test coverage to 100% (`_configure` paths, USB volume pattern/device infos, resource handlers)\n- Add `.codacy.yml` to ignore Sphinx/docs, changelog markdownlint, and AngularJS prettier noise",
+      "confidence": 0.0,
       "country": null,
       "deps": [],
       "description": "Configure audio on your device",
@@ -41,7 +41,7 @@
       "label": "Audio",
       "longdescription": "Application that helps you to configure audio on your device",
       "price": null,
-      "quality": 9.65,
+      "quality": 9.63,
       "tags": [
         "audio",
         "sound"
@@ -52,9 +52,9 @@
         "info": "https://github.com/CleepDevice/cleepapp-audio",
         "site": null
       },
-      "version": "2.2.1",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/audio/cleepapp_audio_v2.2.1.zip",
-      "sha256": "419c339335867cb3038ec993915a30fd24f3b8a6894aa431ff6e2b339b2dcd41"
+      "version": "3.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/audio/cleepapp_audio_v3.0.0.zip",
+      "sha256": "d59855a2ad4b1a7a21e0c1f235faf32f8c39dce8abdd8962573d56e2ae3bd020"
     },
     "audioplayer": {
       "author": "Cleep",
@@ -577,5 +577,5 @@
       "sha256": "18927d9f19ca0a160a1686d06b9c7a2601f1a2831294d3748634c45885abb8d5"
     }
   },
-  "update": 1791186214
+  "update": 1797010938
 }
