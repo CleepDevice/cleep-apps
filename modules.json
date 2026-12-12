@@ -488,7 +488,8 @@
       "board_requires": [],
       "category": "APPLICATION",
       "changelog": "## [3.0.0] - 2026-12-06\n\n### Changed\n\n- Replace `postinst.sh` with declarative `scripts/postinst.json`\n- Apply LED power/activity tweaks in `_on_start` (not on configure join barrier)\n- Use config-tabs from Cleep design system\n- Add black/isort pre-commit hooks (same setup as cleepapp-update)\n- Drop unused DEFAULT_CONFIG keys (`ssl`, `auth`, `rpcport`) and strip them from runtime config\n- Remove dead disk-monitoring stubs and orphan events/widgets (`status.update`, resource acquire/release, alert.disk, monitor.widget.js)\n\n### Fixed\n\n- Align config debug flag with `CleepConf.is_core_debugged`\n- Start/stop monitoring tasks when enabling/disabling monitoring\n- Detect Pi Zero LED polarity with `\"zero\" in model` (`.find(\"zero\")` is falsy at index 0)\n- Store monitorcpu/monitormemory UUIDs after creating missing devices (charts/events on first boot)\n- Stop existing monitoring tasks before starting new ones (task leak)\n- Keep app-debug option state in sync after RPC success\n- Use `cl-btn-style` for reboot/poweroff buttons (design system)\n- Crash-report toast uses the clicked value (not a raced config watch)\n- Align backup delay validator with UI/docs (`5..60`)\n- Return RPC promises for poweroff/restart so success toast is accurate\n- Harden `get_logs` when filesystem read fails (`None` \u2192 `[]`)\n- Restore clear-logs action in Troubleshoot tab\n- Driver confirm copy: reboot only when the driver requires it",
-      "confidence": 0.0,
+      "compat": "cleep<=0.2.1",
+      "confidence": 8.2,
       "country": null,
       "deps": [],
       "description": "Helps controlling and monitoring the device",
@@ -513,7 +514,7 @@
       },
       "version": "3.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/system/cleepapp_system_v3.0.0.zip",
-      "sha256": "b4dd210868209714ec2ead5bf2238c6c534e93ffc8110d7e4f2312d27dd16f19"
+      "sha256": "228e3336325f04544529065a822732cc973c44ca3b99f3d583e539aafc6ca4cb"
     },
     "teleinfo": {
       "author": "Cleep",
@@ -578,5 +579,5 @@
       "sha256": "18927d9f19ca0a160a1686d06b9c7a2601f1a2831294d3748634c45885abb8d5"
     }
   },
-  "update": 1797112985
+  "update": 1797113045
 }
