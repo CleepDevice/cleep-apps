@@ -334,10 +334,11 @@
     },
     "network": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "APPLICATION",
-      "changelog": "## [2.1.0] - 2024-09-30\n### Fixed\n- Fix documentation\n\n### Changed\n- Use TaskFactory\n\n### Updated\n- Use Cleep config components",
-      "compat": "cleep<=0.1.4",
-      "confidence": 9.2,
+      "changelog": "## [3.0.0] - 2026-12-06\n\n### Added\n\n- WPA3-Personal (SAE) wifi encryption support\n- Load wifi bootstrap config from `/boot/cleep-network.json` (fallback to `cleepwifi.conf`)\n- Add black/isort pre-commit hooks (same setup as cleepapp-system)\n- Add `.codacy.yml` to ignore Sphinx/docs, changelog markdownlint, and AngularJS prettier noise\n\n### Fixed\n\n- Wifi connection dialog X button cancels instead of connecting\n- Broken `</md>` tags and wrong encryption label in hidden-wifi dialog\n- Unsecured wifi connect no longer sends undefined password\n- Wireless networks map reset to `{}` (was `[]`) on config reload\n- Invert lock icon / tooltip for unsecured networks (`Unsecured`)\n- Fix shebang in `network.py` and drop leftover debug log marker\n- Use `cl-btn` `style` for wireless action buttons (design system)\n- Raise `CommandError` when wifi/wired reconfigure fails (no more false success toasts)\n- Reconfigure wifi interfaces after runtime country update\n- Atomic wifi scan cache swap + deepcopy `networkstatus` in module config\n- Wired save: 30s RPC timeout, loading toast, and config reload\n- Bind `networkLoading` to scan/hidden buttons and list actions (anti double-click)\n- Wifi `connecting...` label only on the SSID being connected\n- Null-safe network status / signal tooltip; deregister config watchers on destroy\n- Typos: occurred / temporarily / resources\n\n### Changed\n\n- Rename README to cleepapp-network\n- Raise backend unit-test coverage to 100% (WPA3 helpers, `_configure`/`_on_start` country paths, password-update failures)",
+      "compat": "cleep<=0.2.1",
+      "confidence": 9.5,
       "country": null,
       "deps": [],
       "description": "Configure how your device connect to your network",
@@ -345,7 +346,7 @@
       "label": "Network",
       "longdescription": "Application that helps you to configure device network connection",
       "price": null,
-      "quality": 9.84,
+      "quality": 9.74,
       "tags": [
         "wireless",
         "wifi",
@@ -357,9 +358,9 @@
         "info": "https://github.com/CleepDevice/cleepapp-network/wiki",
         "site": null
       },
-      "version": "2.1.0",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/network/cleepapp_network_v2.1.0.zip",
-      "sha256": "0d3792700ae18b803389a1597aba11b998559461d93a3b4e3195e5ab9a458948"
+      "version": "3.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/network/cleepapp_network_v3.0.0.zip",
+      "sha256": "5992f05a2df9af33ba04c88692e110a556cc00676bd48a8df84710511a7dee45"
     },
     "ngrok": {
       "author": "Cleep",
@@ -580,5 +581,5 @@
       "sha256": "18927d9f19ca0a160a1686d06b9c7a2601f1a2831294d3748634c45885abb8d5"
     }
   },
-  "update": 1797114476
+  "update": 1797114551
 }
