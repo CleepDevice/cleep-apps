@@ -484,10 +484,10 @@
     },
     "system": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "APPLICATION",
-      "changelog": "## [2.3.0] - 2024-09-30\n### Fixed\n- Fix documentation\n\n### Changed\n- Move monitoring widget to desc.json file\n- Migrate drivers directive to config-drivers component\n- Add new config-code component\n- Update config to new Cleep components\n- Improve monitoring (show/hide widgets, disable tasks)\n- Use TaskFactory",
-      "compat": "cleep<=0.1.4",
-      "confidence": 7.5,
+      "changelog": "## [3.0.0] - 2026-12-06\n\n### Changed\n\n- Replace `postinst.sh` with declarative `scripts/postinst.json`\n- Apply LED power/activity tweaks in `_on_start` (not on configure join barrier)\n- Use config-tabs from Cleep design system\n- Add black/isort pre-commit hooks (same setup as cleepapp-update)\n- Drop unused DEFAULT_CONFIG keys (`ssl`, `auth`, `rpcport`) and strip them from runtime config\n- Remove dead disk-monitoring stubs and orphan events/widgets (`status.update`, resource acquire/release, alert.disk, monitor.widget.js)\n\n### Fixed\n\n- Align config debug flag with `CleepConf.is_core_debugged`\n- Start/stop monitoring tasks when enabling/disabling monitoring\n- Detect Pi Zero LED polarity with `\"zero\" in model` (`.find(\"zero\")` is falsy at index 0)\n- Store monitorcpu/monitormemory UUIDs after creating missing devices (charts/events on first boot)\n- Stop existing monitoring tasks before starting new ones (task leak)\n- Keep app-debug option state in sync after RPC success\n- Use `cl-btn-style` for reboot/poweroff buttons (design system)\n- Crash-report toast uses the clicked value (not a raced config watch)\n- Align backup delay validator with UI/docs (`5..60`)\n- Return RPC promises for poweroff/restart so success toast is accurate\n- Harden `get_logs` when filesystem read fails (`None` \u2192 `[]`)\n- Restore clear-logs action in Troubleshoot tab\n- Driver confirm copy: reboot only when the driver requires it",
+      "confidence": 0.0,
       "country": null,
       "deps": [],
       "description": "Helps controlling and monitoring the device",
@@ -495,7 +495,7 @@
       "label": "System",
       "longdescription": "Application that helps you to configure your system",
       "price": null,
-      "quality": 9.7,
+      "quality": 9.98,
       "tags": [
         "troubleshoot",
         "monitoring",
@@ -510,9 +510,9 @@
         "info": "https://github.com/CleepDevice/cleepapp-system",
         "site": null
       },
-      "version": "2.3.0",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/system/cleepapp_system_v2.3.0.zip",
-      "sha256": "c6ff07c42a173bed39e1570853150a60370e2a928a4f6364876e62a6360a9a06"
+      "version": "3.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/system/cleepapp_system_v3.0.0.zip",
+      "sha256": "b4dd210868209714ec2ead5bf2238c6c534e93ffc8110d7e4f2312d27dd16f19"
     },
     "teleinfo": {
       "author": "Cleep",
@@ -577,5 +577,5 @@
       "sha256": "18927d9f19ca0a160a1686d06b9c7a2601f1a2831294d3748634c45885abb8d5"
     }
   },
-  "update": 1797010938
+  "update": 1797109725
 }
