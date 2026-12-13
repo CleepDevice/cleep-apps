@@ -554,33 +554,37 @@
     },
     "update": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "APPLICATION",
-      "changelog": "## [1.4.1] - 2024-10-18\n### Updated\n- Add log during application installation during compat checks",
-      "compat": "cleep<=0.1.4",
-      "confidence": 10,
+      "changelog": "## [2.0.0] - 2026-12-06\n\n### Fixed\n\n- Functional tests: typo `igore_errors` \u2192 `ignore_errors` in uninstall tearDown; add missing `task_factory` for InstallCleep TF; ship `tests/data/wiringpi.deb` and resolve it from the test file (not cwd `../../data`); fail fast when root is still RO after `enable_write` (stale PARTUUID)\n- Functional tests: ship install fixtures under `tests/resources/` and serve them over localhost (no GitHub download)\n- Functional tests: rebuild `cleepmod_test_*` archives for 2026 InstallManifest (`scripts/*.json`, `CleepModule`, bin chmod); assert `.json` backups + `tf-marker` instead of legacy shell scripts\n- `InstallCleep`: unpack release `.zip` (`.deb` + optional `preinst.sh`/`postinst.sh`) before `apt-get`; fixes TF dry-run on extensionless download paths\n- `InstallDeb`: pass absolute `.deb` paths to `apt-get` (no broken `./` prefix on `/tmp/...`)\n- Functional tests: `test_uninstall_ko_remove` uses unreadable install log (missing log is now treated as local uninstall); fix `UpdateModule` TF constructor arity\n- Functional tests: `test_uninstall_ko_remove` installs `ok` fixture and replaces install log with a directory (root ignores chmod); `InstallCleep` runs zip shell scripts like legacy core (`EndlessConsole` on script path)\n\n### Changed\n\n- Mark install functional test classes with `@pytest.mark.functional` (opt-in via `modtests --functional` / `CLEEP_FUNCTIONAL_TESTS`)\n- `update.module.firmware` emits `version` (preferred) and keeps `firmware_version` / `requires_bootsel` as legacy aliases for older Desktop; `requires_bootsel` is inferred from `kind` when missing\n- Market `compatible` also evaluates `board_requires` against the device Raspberry Pi revision\n- Drop dead `prescript`/`postscript` keys from install/uninstall status API (phase JSON only)\n- Capture apt/pip console stdout/stderr on phase failure into process status / failure log (and Sentry extra)\n- Rename `installmodule.py` \u2192 `install_app.py`, `install_manifest.py` \u2192 `install_app_manifest.py`\n- Tests: migrate from unittest to pytest\n- Add lock to avoid concurrency issues (for example simultaneous install and update)\n- Implement progress during cleep update\n- FS check before install\n- Better error message\n\n### Added\n\n- InstallManifest apt/pip entries may be objects `{pkg, requires}` (e.g. `rpi_revision_encoding`: `legacy`|`bitfield`); plain strings stay unconditional\n- `preinst` runs in uninstall mode (purge/uninstall only); `postinst` remains install \u2014 enables conflict package swap on upgrade\n- Market/install honor `board_requires` from module.json (include list or `!id` excludes)\n- Install `firmwares/` zip+manifest pairs under `APP_FIRMWARE_PATH` and broadcast `update.module.firmware` (propagated) after successful install/update\n- Declarative phase manifests `scripts/{pre,post}{inst,uninst}.json` (apt/pip/bin/chmod) only \u2014 no shell install scripts\n- Use `CleepModule.app_paths_for()` for APP_* dirs (single source of truth in core)\n- Implement OS update based on cleep-os playbooks and dry-run\n- Allow sending OS update report to Cleep team if enabled by user\n- General update/install improvements\n- Move install/update stuff from core to update app\n\n### Fixed\n\n- Tests: declare `responses` in `tests/requirements.txt` so `test_cleepgithub` collects under CI `cimodinstall`\n- `installcleep`: drop excess `# pragma: no cover` (limit 1/150 lines) and cover download callback + unexpected-error status mapping\n- Docs: `get_market` / `get_installable_modules` return dict shapes; `get_os_upgrade_logs` dry_run optional + Defaults to False\n- OS dry-run analysis: silence pylint E1130 on freed-disk path (`-needed` after None guard) so `modbuild` / code quality passes\n- InstallManifest pip/uninstall: pass argv as a list (no shell) so version ranges like `pkg>=1,<2` are not eaten by shell redirects\n- Local apps: `local` comes from inventory (not in on-disk market); uninstall without install log succeeds as local\n- Applications updates list not refreshing after Check updates\n- App update/install/uninstall failure always clears `processing` state\n- Reject update/uninstall RPC while the same module is already processing\n- Deep-link `?tab=logs&app=<name>` opens that application's last update log dialog\n- If Cleep update enabled, never update applications\n- Disabling auto update while updates were in progress will block later updates\n- Send event to UI to say action is terminated\n- Update application that crashes create deadlock in queue\n- Better circular dependency detection\n- Do not trigger cleep restart while app uninstall failed\n- Fix typo in message log\n- Missing need_restart flag reset\n- Progress bar can never reach 100%\n- Fix invalid var in ui\n- Properly clean downloaded files",
+      "compat": "cleep<=0.2.1",
+      "confidence": 8,
       "country": null,
       "deps": [],
-      "description": "Applications and Cleep updater",
+      "description": "Applications, Cleep and CleepOs updater",
       "icon": "update",
       "label": "Update",
-      "longdescription": "Manage all Cleep applications and Cleep core updates.",
+      "longdescription": "Keep your device up to date: applications from the market, the Cleep core, and minor CleepOs system upgrades. On the OS tab, check for updates, optionally run a dry-run then apply the upgrade. After a successful OS apply, use the device reboot button in the top bar. You can review the last attempt log and optionally send a path-only leftover conf report to help improve future migrations.",
       "price": null,
-      "quality": 9.74,
+      "quality": 9.6,
       "tags": [
         "update",
         "application",
-        "module"
+        "module",
+        "cleep",
+        "os",
+        "cleepos"
       ],
       "urls": {
         "bugs": "https://github.com/CleepDevice/cleepapp-update/issues",
-        "help": null,
+        "help": "https://github.com/CleepDevice/cleepapp-update/blob/master/README.md",
         "info": "https://github.com/CleepDevice/cleepapp-update",
         "site": null
       },
-      "version": "1.4.1",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/update/cleepapp_update_v1.4.1.zip",
-      "sha256": "18927d9f19ca0a160a1686d06b9c7a2601f1a2831294d3748634c45885abb8d5"
+      "version": "2.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/update/cleepapp_update_v2.0.0.zip",
+      "sha256": "23b643f410a56ee66121443cda6a951adf91f4f1a5f4aa46c34ef540ad54f4b6"
     }
   },
-  "update": 1797116845
+  "update": 1797186381
 }
