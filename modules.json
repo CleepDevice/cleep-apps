@@ -245,18 +245,19 @@
     },
     "fourletterdisplay": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "DRIVER",
-      "changelog": "## [1.2.0] - 2024-10-15\n###\u00a0Fixed\n- Fix documentation\n\n### Updated\n- Use new config components from Cleep core",
-      "compat": "cleep<=0.1.4",
-      "confidence": 9.2,
+      "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Replace legacy `postinst.sh` / `postuninst.sh` with InstallManifest `scripts/postinst.json` + `postuninst.json` (`fourletterphat`, `smbus`; uninstall leaves shared `smbus`)\n- Add black/isort pre-commit hooks, `.codacy.yml`, richer `.gitignore`\n- Fix module URLs to `CleepDevice/cleepapp-fourletterdisplay`\n- Clarify long description (no auto-scroll; Pimoroni spelling)\n\n### Fixed\n\n- Sunrise / sunset night-mode flag was inverted (`is_night_mode` True after sunrise) \u2014 brightness gating and night settings were wrong after dusk/dawn\n- Night mode after reboot / enable-at-night: sync period from `parameters.get_sun` at start (retry once after 5s if not ready); no longer stuck at full brightness until the next sunset event\n- Startup / missing HAT: log explicit \u201cFour-letter pHAT is not connected\u201d instead of an uncaught error on time display\n- Alarm indicator updated for triggered / snoozed / stopped (not only scheduled / unscheduled)\n- Config UI success toasts for brightness / night mode\n- Docstring typos (`brightness`, `occurred`)\n- Driver registration: use unrestricted filesystem for `ConfigTxt` / `EtcModules` (Cleep \u2265 0.2.1 sandbox blocked `/etc/modules.backup` and prevented the app from loading)",
+      "compat": "cleep<=0.2.1",
+      "confidence": 10,
       "country": null,
       "deps": [],
       "description": "Four-letter pHAT display",
       "icon": "clock-digital",
       "label": "Fourletterdisplay",
-      "longdescription": "This application installs all needed to use Four-letter pHAT from Piromoni.<br>It allows to display informations from your device (like weather temperature, CPU usage and more) through four letters.<br>Long text (more than 4 letters) will scroll automatically and displayed dots can be configured individually.<br>Brightness is also configurable with a night mode with a night mode",
+      "longdescription": "This application installs all needed to use the Four-letter pHAT from Pimoroni.<br>It displays information from your device (time, weather temperature, CPU usage and more) on four alphanumeric segments.<br>Messages longer than 4 characters are truncated; decimal dots can be configured individually.<br>Brightness is configurable, including a night mode that dims the display after sunset.",
       "price": null,
-      "quality": 9.8,
+      "quality": 9.83,
       "tags": [
         "display",
         "pimoroni",
@@ -264,14 +265,14 @@
         "segments"
       ],
       "urls": {
-        "bugs": "https://github.com/CleepDevice/cleepmod-teleinfo/issues",
-        "help": "https://github.com/CleepDevice/cleepmod-teleinfo/wiki",
-        "info": "https://github.com/CleepDevice/cleepmod-fourletterhat",
+        "bugs": "https://github.com/CleepDevice/cleepapp-fourletterdisplay/issues",
+        "help": "https://github.com/CleepDevice/cleepapp-fourletterdisplay/wiki",
+        "info": "https://github.com/CleepDevice/cleepapp-fourletterdisplay",
         "site": "https://shop.pimoroni.com/products/four-letter-phat"
       },
-      "version": "1.2.0",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/fourletterdisplay/cleepapp_fourletterdisplay_v1.2.0.zip",
-      "sha256": "436ec355be934b6d81908999f9be2e048f1817eacebce4139724506d43281e97"
+      "version": "2.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/fourletterdisplay/cleepapp_fourletterdisplay_v2.0.0.zip",
+      "sha256": "09bf24ecbcd8cfcfaf126bcd56d51ee7175d0e14c5476211cc29e6881b88f7d8"
     },
     "gpios": {
       "author": "Cleep",
@@ -589,5 +590,5 @@
       "sha256": "7c858741a81fa86b82a497660a0782150eed9492b0494f72857e9dc770417655"
     }
   },
-  "update": 1797251829
+  "update": 1797272719
 }
