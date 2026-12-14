@@ -2,18 +2,19 @@
   "list": {
     "alarmclock": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "APPLICATION",
-      "changelog": "## [1.2.0] - 2024-01-12\n### Fixed\n- #1410 error with repeat alarm config field while not exists after update\n\n### Added\n- Clock widget is now in app desc file\n\n###\u00a0Changed\n- Migrate to Cleep components\n\n### Removed\n- Angular clock widget",
-      "compat": "cleep<=0.1.4",
+      "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Add declarative `scripts/postinst.json` (InstallManifest v1)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Drop unused `MODULE_LABEL`, `STORAGE_PATH`, and dead audioplayer probe state\n- Log parameters RPC failures instead of raising bare `Exception`\n\n### Fixed\n\n- `remove_alarm` `_check_parameters` name field (`alarm_uuid`)\n- UI: `toggleAllDays` uses option `value`; volume slider min matches backend (1\u2013100)\n- Config RPC handlers skip success toasts when `response.error`\n- Move `hrDays` filter next to widget filter; config watch uses `Object.assign`",
+      "compat": "cleep<=0.2.1",
       "confidence": 10,
       "country": null,
       "deps": [],
       "description": "Build your own smart alarm clock",
       "icon": "alarm",
-      "label": "Alarm clock",
-      "longdescription": "Configure time to wake up everyday",
+      "label": "Alarmclock",
+      "longdescription": "Configure wake-up times for every day of the week.<br>Alarms can skip non-working days, stop after a timeout, and carry volume / playlist repeat / shuffle hints for companion apps.",
       "price": null,
-      "quality": 9.83,
+      "quality": 9.91,
       "tags": [
         "wakeup",
         "music"
@@ -24,9 +25,9 @@
         "info": "https://github.com/CleepDevice/cleepapp-alarmclock",
         "site": null
       },
-      "version": "1.2.0",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/alarmclock/cleepapp_alarmclock_v1.2.0.zip",
-      "sha256": "0a8fed3196f0756edb4e6a57cd72f29723037201322e724196cac12231cd1658"
+      "version": "2.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/alarmclock/cleepapp_alarmclock_v2.0.0.zip",
+      "sha256": "2aa7712d05a5b5d2aeacb77efd1f20b6590a923cbb6d00bc9efc284620b1b661"
     },
     "audio": {
       "author": "Cleep",
@@ -590,5 +591,5 @@
       "sha256": "7c858741a81fa86b82a497660a0782150eed9492b0494f72857e9dc770417655"
     }
   },
-  "update": 1797272719
+  "update": 1797278500
 }
