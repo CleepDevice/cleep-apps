@@ -561,7 +561,7 @@
       "author": "Cleep",
       "board_requires": [],
       "category": "APPLICATION",
-      "changelog": "## [2.0.1] - 2026-12-13\n\n### Fixed\n\n- InstallManifest: opt-in allowlisted `pip_args` on pip entries (e.g. `\"pip_args\": [\"ignore-installed\"]`) instead of a global `--ignore-installed` that forced full reinstall of numpy/scipy/pyzmq on every `modssync` (CI 10min timeout, `rc=None`)\n- InstallManifest apt purge / pip uninstall run **one package at a time** when cleaning (missing Bookworm-only names no longer block purging `python3-rpi.gpio` on Bullseye)",
+      "changelog": "## [2.0.2] - 2026-12-14\n\n### Fixed\n\n- InstallManifest: raise apt/pip command timeouts (3600s / 1800s). Legacy `postinst.sh` used `EndlessConsole` with no kill; 600s was too short for large apt pulls (e.g. GStreamer stack during audioplayer install on ARM CI).\n\n### Added\n\n- InstallManifest top-level allowlisted `apt_timeout`: `\"default\"` (3600s) or `\"long\"` (7200s) for heavy apt stacks on slow devices",
       "compat": "cleep<=0.2.1",
       "confidence": 8,
       "country": null,
@@ -586,10 +586,10 @@
         "info": "https://github.com/CleepDevice/cleepapp-update",
         "site": null
       },
-      "version": "2.0.1",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/update/cleepapp_update_v2.0.1.zip",
-      "sha256": "7c858741a81fa86b82a497660a0782150eed9492b0494f72857e9dc770417655"
+      "version": "2.0.2",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/update/cleepapp_update_v2.0.2.zip",
+      "sha256": "7033d6d1ba92a57ef3d6d63c30baad3c46a438d4644315981d6dad6dbfe252f9"
     }
   },
-  "update": 1797278500
+  "update": 1797282969
 }
