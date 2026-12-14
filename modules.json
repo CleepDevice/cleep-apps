@@ -395,10 +395,11 @@
     },
     "openweathermap": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "SERVICE",
-      "changelog": "## [1.3.0] - 2024-10-23\n### Changed\n- Migrate to Cleep components\n- Use task_factory",
-      "compat": "cleep<=0.1.4",
-      "confidence": 9.8,
+      "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Add black/isort pre-commit hooks, `.codacy.yml`, richer `.gitignore` (parity with other apps)\n- Stay on free-plan **Current Weather + 5 day / 3 hour Forecast** (`api.openweathermap.org/data/2.5/*`); One Call is a separate paid-allowance product \u2014 not used\n- `set_apikey` probes weather **and** forecast, then persists the key before forcing a refresh\n- Wind compass uses a clean 16-point mapping (`round(deg/22.5) % 16`)\n\n### Fixed\n\n- Forecast chart button only when the `charts` app is installed (nvd3 stack)\n- Widget temperature binding uses `$ctrl.device`; night icons map to valid weather-icons classes (e.g. clear \u2192 `wi-night-clear`)\n- Forecast fetch failure no longer blocks current weather / device / event update\n- Unknown OWM condition codes fall back to API description (no KeyError)\n- Null/invalid OWM JSON responses handled without TypeError\n- API key redacted from OWM request debug logs\n- Overlapping weather updates skipped (`__weather_update_busy`)\n- Forecast dialog tolerates missing `main`/`wind` fields; dialog temp uses `hrTemperature`\n- Identified-message emoji `:fogggy:` \u2192 `:foggy:`; OWM code 613 mapped\n- Remove duplicate unit test / unused `$q` inject",
+      "compat": "cleep<=0.2.1",
+      "confidence": 9.4,
       "country": null,
       "deps": [],
       "description": "Gets weather conditions using OpenWeatherMap service",
@@ -406,20 +407,20 @@
       "label": "Openweathermap",
       "longdescription": "This application gets data from OpenWeatherMap online service and displays it directly on your device dashboard.<br>OpenWeatherMap allows to get for free current weather condition and 5 days forecast.<br> This application also broadcasts weather event on all your devices.",
       "price": null,
-      "quality": 9.39,
+      "quality": 9.35,
       "tags": [
         "weather",
         "forecast"
       ],
       "urls": {
         "bugs": "https://github.com/CleepDevice/cleepapp-openweathermap/issues",
-        "help": null,
+        "help": "https://github.com/CleepDevice/cleepapp-openweathermap/wiki",
         "info": "https://github.com/CleepDevice/cleepapp-openweathermap",
         "site": "https://openweathermap.org/"
       },
-      "version": "1.3.0",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/openweathermap/cleepapp_openweathermap_v1.3.0.zip",
-      "sha256": "b66b94eec94fcb57e921f819a5866b7e13ecccd1330047832ad814efae6f0581"
+      "version": "2.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/openweathermap/cleepapp_openweathermap_v2.0.0.zip",
+      "sha256": "4f2e78048b65e882e0777cf6b1e499fef6e0d0e19c26ab6ebccaff223cfbe73d"
     },
     "parameters": {
       "author": "Cleep",
@@ -588,5 +589,5 @@
       "sha256": "7c858741a81fa86b82a497660a0782150eed9492b0494f72857e9dc770417655"
     }
   },
-  "update": 1797247733
+  "update": 1797251829
 }
