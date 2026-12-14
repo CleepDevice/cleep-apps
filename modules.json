@@ -89,10 +89,11 @@
     },
     "charts": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "APPLICATION",
-      "changelog": "## [1.1.5] - 2023-03-14\n### Fixed\n- Improve code quality (black+lint)",
-      "compat": "cleep<=0.1.4",
-      "confidence": 9.8,
+      "changelog": "## [2.0.0] - 2026-12-12\n\n### Changed\n\n- Store charts database under `APP_STORAGE_PATH` (Cleep 0.2.x filesystem sandbox) instead of `/etc/cleep/charts`\n- Bump to 2.0.0 for Cleep 0.2.1 delivery\n- Add black/isort pre-commit hooks and `.codacy.yml` (same setup as other apps)\n- Downsample chart series in SQL (time-bucket `AVG`, optional `max_points`) instead of post-fetch numpy averaging\n- Drop numpy runtime dependency\n\n### Added\n\n- Migrate existing `/etc/cleep/charts/charts.db` into app storage on first configure\n- Composite `(uuid, timestamp)` indexes on data tables\n\n### Fixed\n\n- Listen for `core.device.deleted` (keep legacy `system.device.delete`) so device removal purges chart series again\n- Docs: `get_data` options marked optional with default\n- Stop blocking event bus with `sleep(1)` when storing boolean chart edges\n- Deleting an unknown device no longer raises when purging chart data\n- Frontend: multibar / pie data shaping, toast injection, null `options`, custom range, dialog markup\n- Frontend: chart load failures use toast errors (no `console.error`); drop unused `charts.dialog.html` (inline `chartButton` template)\n- Legacy DB migration uses `self.cleep_filesystem.copy` / `mkdirs` (modcheckfilesystem)",
+      "compat": "cleep<=0.2.1",
+      "confidence": 9.6,
       "country": null,
       "deps": [],
       "description": "Follow easily your sensors values graphically.",
@@ -100,7 +101,7 @@
       "label": "Charts",
       "longdescription": "Charts application automatically generates charts according to your connected sensors values.<br>It allows you to follow in time the evolution of the measurements of your sensors",
       "price": null,
-      "quality": 9.78,
+      "quality": 9.74,
       "tags": [
         "sensors",
         "graphs",
@@ -108,14 +109,14 @@
         "database"
       ],
       "urls": {
-        "bugs": "https://github.com/CleepDevice/cleepmod-charts/issues",
-        "help": "https://github.com/CleepDevice/cleepmod-charts/wiki",
-        "info": "https://github.com/CleepDevice/cleepmod-charts",
+        "bugs": "https://github.com/CleepDevice/cleepapp-charts/issues",
+        "help": "https://github.com/CleepDevice/cleepapp-charts/wiki",
+        "info": "https://github.com/CleepDevice/cleepapp-charts",
         "site": null
       },
-      "version": "1.1.5",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/charts/cleepapp_charts_v1.1.5.zip",
-      "sha256": "1decde6c7277dd49f55b0aeb961bb53739eb314176db325e9d3e0bc9c30c4958"
+      "version": "2.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/charts/cleepapp_charts_v2.0.0.zip",
+      "sha256": "53c85daba48c30454fe27f69e9749e50de96dde5fd94fd59370f38b85688556c"
     },
     "cleepbus": {
       "author": "Cleep",
@@ -587,5 +588,5 @@
       "sha256": "7c858741a81fa86b82a497660a0782150eed9492b0494f72857e9dc770417655"
     }
   },
-  "update": 1797242977
+  "update": 1797247733
 }
