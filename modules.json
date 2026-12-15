@@ -186,32 +186,33 @@
     },
     "email": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "SERVICE",
-      "changelog": "## [2.0.0] - 2025-04-25\n\n### Changed\n\n- Migrate to Cleep",
-      "compat": "cleep<=0.1.4",
+      "changelog": "## [3.0.0] - 2026-12-15\n\n### Changed\n\n- Migrate to Cleep \u2265 0.2.1 (`InstallManifest` via `scripts/postinst.json`)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Set `MODULE_CATEGORY` to `SERVICE`; point module URLs to GitHub\n- Preserve stored SMTP password when save omits it\n- Honor Cc/Bcc headers when sending mail\n- Config UI: guard RPC success toasts on `response.error`; fix provider watch wipe on load; fix test command args\n\n### Fixed\n\n- Alert emails used SMTP `sender` as recipient (broken for Gmail/Yahoo); dedicated `recipient` config + UI\n- Close SMTP connection on send failure (connection leak)\n- Ignore StartTLS when SSL is enabled; UI keeps TLS/SSL mutually exclusive\n- Normalize AlertProfile `attachment` when it is a single filepath string\n- Default alert subject/message when profile fields are empty\n- Typos in provider validation messages (`chosen`)\n- Password field help text\n\n### Added\n\n- SMTP connect timeout (30s)\n- Test button sends to the saved alert recipient (no separate test address field)\n- Show email sender field only for custom SMTP provider",
+      "compat": "cleep<=0.2.1",
       "confidence": 10,
       "country": null,
       "deps": [],
       "description": "Sends you alerts by email.",
       "icon": "email",
       "label": "Email",
-      "longdescription": "This module allows your device to send alert by email and other events that occured and should be noticed by your device.<br>This module implements natively connectors to Google Gmail, Yahoo! mail and your own email server.",
-      "price": 0,
-      "quality": 9.53,
+      "longdescription": "This module allows your device to send alerts by email for events that should be noticed.<br>It natively supports Google Gmail, Yahoo! Mail and custom SMTP servers.",
+      "price": null,
+      "quality": 9.63,
       "tags": [
         "email",
         "smtp",
         "alert"
       ],
       "urls": {
-        "bugs": "https://github.com/tangb/cleepmod-email/issues",
-        "help": "https://github.com/tangb/cleepmod-email/wiki",
-        "info": "https://github.com/tangb/cleepmod-email",
+        "bugs": "https://github.com/CleepDevice/cleepapp-email/issues",
+        "help": "https://github.com/CleepDevice/cleepapp-email/wiki",
+        "info": "https://github.com/CleepDevice/cleepapp-email",
         "site": null
       },
-      "version": "2.0.0",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/email/cleepapp_email_v2.0.0.zip",
-      "sha256": "ee61d8ede59bee5261248b69953a12f46a0b56d8c8ddf23aa9af95024a14f6e8"
+      "version": "3.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/email/cleepapp_email_v3.0.0.zip",
+      "sha256": "d01855f2f52ec4b9dc05096a377cf9f27f49cb319d80bfda63443c0c9964476c"
     },
     "filpilote": {
       "author": "Cleep",
@@ -593,5 +594,5 @@
       "sha256": "7033d6d1ba92a57ef3d6d63c30baad3c46a438d4644315981d6dad6dbfe252f9"
     }
   },
-  "update": 1797370586
+  "update": 1797371902
 }
