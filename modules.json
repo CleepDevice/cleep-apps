@@ -308,18 +308,19 @@
     },
     "localmusic": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "MEDIA",
-      "changelog": "## [1.3.0] - 2026-09-11\n\n### Changed\n\n- Keep playlist position in mind to not restart it again at beginning\n\n### Fixed\n\n- Fix sort playlist songs issue",
-      "compat": "cleep<=0.1.4",
-      "confidence": 9.5,
+      "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Add declarative `scripts/postinst.json` (InstallManifest v1)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Drop unused `MODULE_LABEL`; add `MODULE_COUNTRY`\n\n### Fixed\n\n- Config UI RPC handlers skip success toasts when `response.error`\n- Clear default playlist / last playback when a playlist is deleted or emptied\n- Sync playlists after deleting a music file\n- Clear player uuid after destroying the audio player\n- Accept music extensions case-insensitively; ignore non-music files in storage\n- Fix playlist dialog double-click handlers that could move/remove tracks twice\n- Remove leftover upload debug meta from config UI",
+      "compat": "cleep<=0.2.1",
+      "confidence": 10,
       "country": null,
       "deps": [
         "audioplayer"
       ],
       "description": "Create your music playlist with device files",
       "icon": "folder-music-outline",
-      "label": "Local music",
-      "longdescription": "Create your playlist with music files uploaded to your devices",
+      "label": "Localmusic",
+      "longdescription": "Upload music files to your device and build playlists.<br>Default playlist is played on alarm events (volume / repeat / shuffle). Requires the audioplayer application for playback.",
       "price": null,
       "quality": 10,
       "tags": [
@@ -333,9 +334,9 @@
         "info": "https://github.com/CleepDevice/cleepapp-localmusic",
         "site": null
       },
-      "version": "1.3.0",
-      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/localmusic/cleepapp_localmusic_v1.3.0.zip",
-      "sha256": "00b132cb0b73845fb8fa349235acd237620e6d5a8a2364b809bbed0e08ebad56"
+      "version": "2.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/localmusic/cleepapp_localmusic_v2.0.0.zip",
+      "sha256": "9afd2d5f201f258ce1ff9788d49cf7eb860e2bda955f3db08369eaad2ca9e2de"
     },
     "network": {
       "author": "Cleep",
@@ -592,5 +593,5 @@
       "sha256": "7033d6d1ba92a57ef3d6d63c30baad3c46a438d4644315981d6dad6dbfe252f9"
     }
   },
-  "update": 1797369208
+  "update": 1797370586
 }
