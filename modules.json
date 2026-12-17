@@ -533,20 +533,19 @@
     },
     "teleinfo": {
       "author": "Cleep",
+      "board_requires": [],
       "category": "SERVICE",
-      "changelog": "## [1.1.2] - 2021-07-31\n\n### Fixed\n* Fix widget that wasn't displayed",
-      "compat": "cleep<=0.0.29",
-      "confidence": 9.8,
-      "country": "fr",
+      "changelog": "## [2.0.0] - 2026-12-16\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Replace legacy `postinst.sh` / `postuninst.sh` with InstallManifest (`pyserial` only \u2014 no PyPI `teleinfo` package)\n- Replace unmaintained `teleinfo` library with internal `backend/teleinfo_reader.py`\n- Continuous TIC sampling (~2 s) with **1-minute chart publish** (`power` + `power_max` peak)\n- Document MicroTeleinfo **V3.0** as current hardware (V2 still detected via `TINFO` by-id)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, `pytest.ini`\n- Drop unused `MODULE_LABEL`; expand `MODULE_LONGDESCRIPTION`\n- Module URLs point to `CleepDevice/cleepapp-teleinfo`; `MODULE_COUNTRY` = `FR`\n- Frontend uses `$ctrl` and Cleep config kit (`config-tabs` / `config-section` / `config-comment` / `widget-basic`)\n- Document MicroTeleinfo V3 buy links in the Installation tab\n- Periodic reader uses `task_factory.create_task`\n- Rename module entry `cteleinfo` \u2192 `teleinfo` (no more PyPI name clash)\n\n### Fixed\n\n- Midnight consumption update targeted the instant-power device instead of the consumption device\n- Corrupt TIC lines no longer spam warnings (rate-limited summary only)\n- Config `getTeleinfo` no longer duplicates rows or crashes on unknown keys\n- Widget next-mode icon uses Tempo `nextModes`; chart series includes `power_max`\n- Typo `EJPHPN` \u2192 `EJPHPM` in config labels",
+      "compat": "cleep<=0.2.1",
+      "confidence": 10,
+      "country": "FR",
       "deps": [],
       "description": "Gets house power consumption infos from Enedis electric power meter",
-      "download": "https://raw.githubusercontent.com/tangb/cleep-apps/main/apps/teleinfo/cleepapp_teleinfo_v1.1.2.zip",
       "icon": "transmission-tower",
       "label": "Teleinfo",
-      "longdescription": "This application reads data from Enedis Linky (or older compatible version) house                              power meter and make<br>possible to monitor your house power consumption usage and                              build charts on some useful indicators.",
+      "longdescription": "Reads Enedis Linky (or older meters) teleinfo frames via a MicroTeleinfo USB dongle (Hallard V2/V3).<br>Samples continuously and publishes minute power / peak power plus daily consumption to the <b>charts</b> app when installed.<br>Requires Cleep \u2265 0.2.1 (InstallManifest installs <code>pyserial</code>).",
       "price": null,
-      "quality": 9.39,
-      "sha256": "d47b08ed675745447e8fdfd3c594c5a36128806211c35dbbf35a464c626f07fd",
+      "quality": 9.89,
       "tags": [
         "electricity",
         "power",
@@ -557,12 +556,14 @@
         "engie"
       ],
       "urls": {
-        "bugs": "https://github.com/tangb/cleepmod-teleinfo/issues",
-        "help": "https://github.com/tangb/cleepmod-teleinfo/wiki",
-        "info": "https://github.com/tangb/cleepmod-teleinfo",
+        "bugs": "https://github.com/CleepDevice/cleepapp-teleinfo/issues",
+        "help": "https://github.com/CleepDevice/cleepapp-teleinfo/wiki",
+        "info": "https://github.com/CleepDevice/cleepapp-teleinfo",
         "site": "https://www.enedis.fr/"
       },
-      "version": "1.1.2"
+      "version": "2.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/teleinfo/cleepapp_teleinfo_v2.0.0.zip",
+      "sha256": "d8abc7600bdfeb85eadfaba1ee3e80ca485d4e7f7d06f75db3f43a85504ca58e"
     },
     "update": {
       "author": "Cleep",
@@ -598,5 +599,5 @@
       "sha256": "7033d6d1ba92a57ef3d6d63c30baad3c46a438d4644315981d6dad6dbfe252f9"
     }
   },
-  "update": 1797457528
+  "update": 1797506196
 }
