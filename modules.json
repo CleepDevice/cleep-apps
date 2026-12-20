@@ -219,7 +219,7 @@
       "board_requires": [],
       "category": "HOMEAUTOMATION",
       "changelog": "## [2.0.0] - 2026-12-16\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Add declarative `scripts/postinst.json` (InstallManifest v1)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Drop unused `MODULE_LABEL`; flesh out `MODULE_LONGDESCRIPTION`\n- `set_mode` raises `CommandError` when GPIOs cannot be driven (instead of returning `false`)\n\n### Added\n\n- `_on_start` re-applies stored modes on GPIOs after boot\n- `add_area` validates gpio1/gpio2 (non-empty, distinct)\n\n### Fixed\n\n- gpio2 apply error log labeled as gpio1\n- Config list `cl-empty` attribute quoting\n- Frontend RPC handlers skip success toasts when `response.error`\n- README gpio pin example matched to J1 #1 = gpio1 / J1 #3 = gpio2\n- Config areas list refreshes after add/delete/mode (`$watchCollection`)\n- `delete_area` removes device before GPIOs (no orphaned area on delete failure)\n- Confirm before deleting an area; disable Add until name+GPIOs set\n- Mode dialog cancel no longer leaves a rejected promise; Cancel button added\n- Mode applied toast uses human label; ECO widget icon uses `icon-xl` like others\n- Widget shows mode label under the status icon",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": "FR",
       "deps": [
@@ -245,7 +245,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/filpilote/cleepapp_filpilote_v2.0.0.zip",
-      "sha256": "9e72a77d05b39bc6d679c425687a0836b579018616059185d595d74cf62d5547"
+      "sha256": "5c6af2d6bab363e047cd167ea4bd20fc262c22c781937c8f22c7cc4732a0855e"
     },
     "fourletterdisplay": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797785956
+  "update": 1797786003
 }
