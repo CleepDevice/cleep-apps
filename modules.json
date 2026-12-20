@@ -313,7 +313,7 @@
       "board_requires": [],
       "category": "MEDIA",
       "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Add declarative `scripts/postinst.json` (InstallManifest v1)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Drop unused `MODULE_LABEL`; add `MODULE_COUNTRY`\n\n### Fixed\n\n- Config UI RPC handlers skip success toasts when `response.error`\n- Clear default playlist / last playback when a playlist is deleted or emptied\n- Sync playlists after deleting a music file\n- Clear player uuid after destroying the audio player\n- Accept music extensions case-insensitively; ignore non-music files in storage\n- Fix playlist dialog double-click handlers that could move/remove tracks twice\n- Remove leftover upload debug meta from config UI",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": null,
       "deps": [
@@ -338,7 +338,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/localmusic/cleepapp_localmusic_v2.0.0.zip",
-      "sha256": "9afd2d5f201f258ce1ff9788d49cf7eb860e2bda955f3db08369eaad2ca9e2de"
+      "sha256": "a42551d1146bcd6ab5cd5a10e7b8a06e7636ef0a2b59465d6c692ce6dfed64b8"
     },
     "network": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797786512
+  "update": 1797786535
 }
