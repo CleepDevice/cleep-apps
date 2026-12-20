@@ -541,7 +541,7 @@
       "board_requires": [],
       "category": "SERVICE",
       "changelog": "## [2.0.0] - 2026-12-16\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Replace legacy `postinst.sh` / `postuninst.sh` with InstallManifest (`pyserial` only \u2014 no PyPI `teleinfo` package)\n- Replace unmaintained `teleinfo` library with internal `backend/teleinfo_reader.py`\n- Continuous TIC sampling (~2 s) with **1-minute chart publish** (`power` + `power_max` peak)\n- Document MicroTeleinfo **V3.0** as current hardware (V2 still detected via `TINFO` by-id)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, `pytest.ini`\n- Drop unused `MODULE_LABEL`; expand `MODULE_LONGDESCRIPTION`\n- Module URLs point to `CleepDevice/cleepapp-teleinfo`; `MODULE_COUNTRY` = `FR`\n- Frontend uses `$ctrl` and Cleep config kit (`config-tabs` / `config-section` / `config-comment` / `widget-basic`)\n- Document MicroTeleinfo V3 buy links in the Installation tab\n- Periodic reader uses `task_factory.create_task`\n- Rename module entry `cteleinfo` \u2192 `teleinfo` (no more PyPI name clash)\n\n### Fixed\n\n- Midnight consumption update targeted the instant-power device instead of the consumption device\n- Corrupt TIC lines no longer spam warnings (rate-limited summary only)\n- Config `getTeleinfo` no longer duplicates rows or crashes on unknown keys\n- Widget next-mode icon uses Tempo `nextModes`; chart series includes `power_max`\n- Typo `EJPHPN` \u2192 `EJPHPM` in config labels",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": "FR",
       "deps": [],
@@ -568,7 +568,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/teleinfo/cleepapp_teleinfo_v2.0.0.zip",
-      "sha256": "d8abc7600bdfeb85eadfaba1ee3e80ca485d4e7f7d06f75db3f43a85504ca58e"
+      "sha256": "47439b1b20d3bcb7d6811bc5167ebbf5b64e4be52f6b47ff3904625f6aa1a5c6"
     },
     "update": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797786726
+  "update": 1797786859
 }
