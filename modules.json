@@ -189,7 +189,7 @@
       "board_requires": [],
       "category": "SERVICE",
       "changelog": "## [3.0.0] - 2026-12-15\n\n### Changed\n\n- Migrate to Cleep \u2265 0.2.1 (`InstallManifest` via `scripts/postinst.json`)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Set `MODULE_CATEGORY` to `SERVICE`; point module URLs to GitHub\n- Preserve stored SMTP password when save omits it\n- Honor Cc/Bcc headers when sending mail\n- Config UI: guard RPC success toasts on `response.error`; fix provider watch wipe on load; fix test command args\n\n### Fixed\n\n- Alert emails used SMTP `sender` as recipient (broken for Gmail/Yahoo); dedicated `recipient` config + UI\n- Close SMTP connection on send failure (connection leak)\n- Ignore StartTLS when SSL is enabled; UI keeps TLS/SSL mutually exclusive\n- Normalize AlertProfile `attachment` when it is a single filepath string\n- Default alert subject/message when profile fields are empty\n- Typos in provider validation messages (`chosen`)\n- Password field help text\n\n### Added\n\n- SMTP connect timeout (30s)\n- Test button sends to the saved alert recipient (no separate test address field)\n- Show email sender field only for custom SMTP provider",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": null,
       "deps": [],
@@ -212,7 +212,7 @@
       },
       "version": "3.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/email/cleepapp_email_v3.0.0.zip",
-      "sha256": "d01855f2f52ec4b9dc05096a377cf9f27f49cb319d80bfda63443c0c9964476c"
+      "sha256": "dfd3dbdc4ad38f6879e98d79eea92427215669cdb5d7fe599ed432f4a4ce5868"
     },
     "filpilote": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
     }
   },
-  "update": 1797785535
+  "update": 1797785682
 }
