@@ -436,7 +436,7 @@
       "board_requires": [],
       "category": "APPLICATION",
       "changelog": "## [3.0.0] - 2026-12-06\n\n### Changed\n\n- Replace `postinst.sh` with declarative `scripts/postinst.json`\n- Migrate tests to fit core changes\n- Use config-tabs from Cleep design system\n- Raise backend unit-test coverage to 100% (auth publish/reload, timezone success path, configure/on_stop, sun/country edge cases)\n- Bump prebuilt wheels to numpy 2.0.2 and scipy 1.13.1 (Python 3.9 / bullseye armv7l)\n- Add black/isort pre-commit hooks (same setup as cleepapp-update)\n\n### Added\n\n- Emit propagated `parameters.auth.update` when HTTP auth is enabled/disabled so peers refresh the lock icon without reconnecting\n- Publish effective auth status to inventory so cleepbus can advertise it to peers\n\n### Fixed\n\n- Re-align `parameters.time.now` to the system minute after NTP / clock jumps (phase skew \u2265 3s); DST unchanged\n- Pin `pycountry-convert==0.7.2` in `postinst.json` (range with `<`/`>` breaks shell-based pip)\n- Map tiles fill the panel again when Localisation is opened from config-tabs (Leaflet `invalidateSize`)\n- Revert secured-access switch when enable/disable RPC fails\n- Accept integer latitude/longitude in `set_position` (JSON clients)\n- Clear stale sunrise/sunset values when position is unset\n- Ignore `__pycache__` / `.pytest_cache` in git\n- Align hostname help text with backend rules; fix auth/map copy typos\n- Allow map coordinates at 0\u00b0; wire config-map disabled binding",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": null,
       "deps": [],
@@ -463,7 +463,7 @@
       },
       "version": "3.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/parameters/cleepapp_parameters_v3.0.0.zip",
-      "sha256": "8f7cbad67a124cf524948931840e9d41c55c20b28321e010afc86a0e9b293ded"
+      "sha256": "ab299790c0b4120f933f00243b28610f7695c080408b44c8898d44b7cfbe9f59"
     },
     "sensors": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797786535
+  "update": 1797786557
 }
