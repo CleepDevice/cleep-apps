@@ -375,7 +375,7 @@
       "board_requires": [],
       "category": "SERVICE",
       "changelog": "## [2.0.0] - 2026-12-15\n\n### Added\n\n- Require Cleep auth enabled to start tunnel\n- Open the tunnel over HTTPS only, disable request inspection, and keep the agent interface on localhost\n- Publish the tunnel public address while it is open\n- Show tunnel get-info result with config-table (tunnel fields + connection/duration metrics)\n- Add agent Restart control and tunnel Start/Stop enablement based on status\n- Clear stale journal ``agenterror`` from the UI when the agent is healthy\n- Cloud API key (``apikey``) + ``get_remote_url_refresh`` for CleepDesktop off-LAN URL refresh\n- Desktop-only LAN gateway token field (``gatewaytoken``) for Cleep core gateway; expose via ``get_remote_url_refresh``\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Add `MODULE_COUNTRY`\n\n### Changed\n\n- LAN gateway proxy/peers live in Cleep core (``CleepRemoteAccessModule``); ngrok only opens the tunnel and calls ``_setup_lan_gateway``\n- Replace `postinst.sh` with declarative `scripts/postinst.json`; ship agent zip under `bin/ngrok.zip`\n- Restart ngrok systemd agent on module start when already running (pick up updated binary)\n- General app improvements\n- Defer agent/tunnel bootstrap out of blocking `_on_start` (keeps bus responsive at boot)\n- Update bundled ngrok agent to v3.39.15 (linux-arm)\n\n### Fixed\n\n- Do not re-publish the same tunnel public URL on every config poll (stops ``core.remoteaccess.update`` spam)\n- Fix ``get_remote_url_refresh`` CEL filter (``obj.name == \"cleep\"``) \u2014 ngrok API returned HTTP 400\n- Log a useful message when ``ngrok service start`` fails with empty stdout/stderr (journal or returncode)\n- On agent start/stop/install failure, log full command result plus ``systemctl status`` and recent journal; treat Console timeout (``returncode=None``) explicitly; raise start timeout to 30s\n- Distinguish ``service start`` success from agent-not-ready (poll systemd + local API up to 30s) with a clear error and diagnostics\n- Fail fast when the systemd unit is ``failed``; dump journal early; re-write authtoken if missing from ``ngrok.yml`` before start\n- Repair ``ngrok.yml`` when ``web_addr`` (2-space) nests a 4-space ``authtoken`` from ``ngrok config add-authtoken`` (invalid YAML)\n- Sync unit tests with scoped `cleep_filesystem`, `gatewaytoken`, and agent status checks\n- Remove broken systemd unit via `cleep_filesystem.underlying` (sandbox bypass until core FS API)\n- Ship agent archive as `bin/ngrok.zip` (InstallManifest looks under APP_BIN_PATH, not `scripts/`)",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 8.8,
       "country": null,
       "deps": [
@@ -400,7 +400,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/ngrok/cleepapp_ngrok_v2.0.0.zip",
-      "sha256": "4beb1b893b0e6ad51bf4671ab1eba3154f4d725eff1ed171301ebf0a4c623111"
+      "sha256": "f50397139c0e4df7d17174b8d3e16b1a9c88b15711c9411c769538d463246c28"
     },
     "openweathermap": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797786224
+  "update": 1797786295
 }
