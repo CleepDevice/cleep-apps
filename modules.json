@@ -252,7 +252,7 @@
       "board_requires": [],
       "category": "DRIVER",
       "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Replace legacy `postinst.sh` / `postuninst.sh` with InstallManifest `scripts/postinst.json` + `postuninst.json` (`fourletterphat`, `smbus`; uninstall leaves shared `smbus`)\n- Add black/isort pre-commit hooks, `.codacy.yml`, richer `.gitignore`\n- Fix module URLs to `CleepDevice/cleepapp-fourletterdisplay`\n- Clarify long description (no auto-scroll; Pimoroni spelling)\n\n### Fixed\n\n- Sunrise / sunset night-mode flag was inverted (`is_night_mode` True after sunrise) \u2014 brightness gating and night settings were wrong after dusk/dawn\n- Night mode after reboot / enable-at-night: sync period from `parameters.get_sun` at start (retry once after 5s if not ready); no longer stuck at full brightness until the next sunset event\n- Startup / missing HAT: log explicit \u201cFour-letter pHAT is not connected\u201d instead of an uncaught error on time display\n- Alarm indicator updated for triggered / snoozed / stopped (not only scheduled / unscheduled)\n- Config UI success toasts for brightness / night mode\n- Docstring typos (`brightness`, `occurred`)\n- Driver registration: use unrestricted filesystem for `ConfigTxt` / `EtcModules` (Cleep \u2265 0.2.1 sandbox blocked `/etc/modules.backup` and prevented the app from loading)",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": null,
       "deps": [],
@@ -276,7 +276,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/fourletterdisplay/cleepapp_fourletterdisplay_v2.0.0.zip",
-      "sha256": "09bf24ecbcd8cfcfaf126bcd56d51ee7175d0e14c5476211cc29e6881b88f7d8"
+      "sha256": "8ea7d6b5f9bb086d19b11e03ab729321af9e9d1bc71d572eb6b9047d6b7253f8"
     },
     "gpios": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
     }
   },
-  "update": 1797785817
+  "update": 1797785875
 }
