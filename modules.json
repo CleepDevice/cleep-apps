@@ -407,7 +407,7 @@
       "board_requires": [],
       "category": "SERVICE",
       "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Add black/isort pre-commit hooks, `.codacy.yml`, richer `.gitignore` (parity with other apps)\n- Stay on free-plan **Current Weather + 5 day / 3 hour Forecast** (`api.openweathermap.org/data/2.5/*`); One Call is a separate paid-allowance product \u2014 not used\n- `set_apikey` probes weather **and** forecast, then persists the key before forcing a refresh\n- Wind compass uses a clean 16-point mapping (`round(deg/22.5) % 16`)\n\n### Fixed\n\n- Forecast chart button only when the `charts` app is installed (nvd3 stack)\n- Widget temperature binding uses `$ctrl.device`; night icons map to valid weather-icons classes (e.g. clear \u2192 `wi-night-clear`)\n- Forecast fetch failure no longer blocks current weather / device / event update\n- Unknown OWM condition codes fall back to API description (no KeyError)\n- Null/invalid OWM JSON responses handled without TypeError\n- API key redacted from OWM request debug logs\n- Overlapping weather updates skipped (`__weather_update_busy`)\n- Forecast dialog tolerates missing `main`/`wind` fields; dialog temp uses `hrTemperature`\n- Identified-message emoji `:fogggy:` \u2192 `:foggy:`; OWM code 613 mapped\n- Remove duplicate unit test / unused `$q` inject",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 9.4,
       "country": null,
       "deps": [],
@@ -429,7 +429,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/openweathermap/cleepapp_openweathermap_v2.0.0.zip",
-      "sha256": "4f2e78048b65e882e0777cf6b1e499fef6e0d0e19c26ab6ebccaff223cfbe73d"
+      "sha256": "b47690a92b2f28100238cfd6fd7a895d710f3c64b8187aff4944fb6c5c3076ba"
     },
     "parameters": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797786295
+  "update": 1797786512
 }
