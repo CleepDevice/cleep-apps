@@ -5,7 +5,7 @@
       "board_requires": [],
       "category": "APPLICATION",
       "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Add declarative `scripts/postinst.json` (InstallManifest v1)\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Drop unused `MODULE_LABEL`, `STORAGE_PATH`, and dead audioplayer probe state\n- Log parameters RPC failures instead of raising bare `Exception`\n\n### Fixed\n\n- `remove_alarm` `_check_parameters` name field (`alarm_uuid`)\n- UI: `toggleAllDays` uses option `value`; volume slider min matches backend (1\u2013100)\n- Config RPC handlers skip success toasts when `response.error`\n- Move `hrDays` filter next to widget filter; config watch uses `Object.assign`",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": null,
       "deps": [],
@@ -27,7 +27,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/alarmclock/cleepapp_alarmclock_v2.0.0.zip",
-      "sha256": "2aa7712d05a5b5d2aeacb77efd1f20b6590a923cbb6d00bc9efc284620b1b661"
+      "sha256": "827de55ad9f4ae7de0a8d359089850355fdcae710dd7e82673d3772fbd103e50"
     },
     "audio": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797787354
+  "update": 1797789112
 }
