@@ -608,7 +608,7 @@
       "board_requires": [],
       "category": "SERVICE",
       "changelog": "## [2.0.0] - 2026-12-17\n\n### Changed\n\n- Config UI: Setup/Help tabs, status row, password field, loading/disabled states (`module-padding`)\n- Never expose the Free Mobile API key to the UI; leave blank on save to keep the stored key\n- User id must be 8 digits (stricter validation); strip whitespace on save\n- Shared SMS delivery path for `send_sms` / `on_render`; API timeout 5s\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, leaner `.gitignore`\n- Point Free Mobile help links to HTTPS\n\n### Fixed\n\n- Config note image used a missing `freemobile.png` filename (now `freemobilesms.png`)\n- Debug logs no longer include the API key in the request URL\n- Unit tests: install `responses` via `tests/requirements.txt` (CI still runs cleepcli 1.50.24)",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": "fr",
       "deps": [],
@@ -631,8 +631,8 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/freemobilesms/cleepapp_freemobilesms_v2.0.0.zip",
-      "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
+      "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797785875
+  "update": 1797785956
 }
