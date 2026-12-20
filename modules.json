@@ -283,7 +283,7 @@
       "board_requires": [],
       "category": "DRIVER",
       "changelog": "## [2.0.0] - 2026-12-13\n\n### Fixed\n\n- Update gpio on an **output** no longer starts an input watcher (pin was polled incorrectly after edit)\n- `turn_on` / `turn_off` events include `on` like input callbacks (matches `EVENT_PARAMS`)\n- Add dialog: require a selected pin (name alone could submit `gpio: null`)\n- `$q.all` after add/update/delete now reloads config **and** devices (was called with two args instead of an array)\n- Dialog: remove duplicate dead `gpios-pins-component` + debug `{{$ctrl.config.raspi_gpios}}` leftover\n- Pin picker: consistent selection keys, null-safe pin data, deregister `refresh-gpios` / devices watchers on destroy\n- Empty devices list clears the UI (no stale rows)\n- GPIO install stays one camp: pip `RPi.GPIO==0.7.1`. `preinst` purges Debian / pip GPIO leftovers; migrate to apt `python3-lgpio` + `python3-rpi-lgpio` on Bookworm \u2014 see `scripts/GPIO_STACK.md`\n- Install needs `update` \u22652.0.1 with InstallManifest allowlisted `pip_args: [\"ignore-installed\"]` + per-package apt purge (Bullseye image `python3-rpi.gpio 0.7.0` / distutils blocked `RPi.GPIO==0.7.1`)\n\n### Changed\n\n- Tooling parity with mandatory apps: `pyproject.toml` (black/isort), `.pre-commit-config.yaml`, `.codacy.yml`, leaner `.gitignore`, pytest warning filter\n- Install scripts: `preinst.json` / `postinst.json` / `postuninst.json`; drop legacy `.sh`\n- Module URLs point to `CleepDevice/cleepapp-gpios`; typo `ouputs` \u2192 `outputs`\n- Remove unused legacy `gpio.widget.js` / `.html` (widgets come from `desc.json`)\n- Dialog: Cancel action + clearer validation toasts\n- Install pip `RPi.GPIO==0.7.1`; `preinst` purges the other GPIO camp so deb and pip stacks are not installed together",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 10,
       "country": null,
       "deps": [],
@@ -306,7 +306,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/gpios/cleepapp_gpios_v2.0.0.zip",
-      "sha256": "fa0484b1d0bc81e6cf4dcac51ae37a11fe6e5ff0beb65bf030d068bdb38e721f"
+      "sha256": "57e93974ac90925e650280ace3447989160bd2ce64d835787006760f36534302"
     },
     "localmusic": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
     }
   },
-  "update": 1797785272
+  "update": 1797785294
 }
