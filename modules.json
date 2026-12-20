@@ -125,7 +125,7 @@
       "board_requires": [],
       "category": "APPLICATION",
       "changelog": "## [3.0.0] - 2026-12-06\n\n### Changed\n\n- Require pyre-gevent 1.0.2 (rate-limited beacon send warnings on persistent\n  `ENETUNREACH` / network flaps)\n- Require pyre-gevent 1.0.1 (mailbox reconnect on beacon, monotonic peer timers,\n  beacon refreshes expiry only so dead TCP still gets evasive PING, JOIN/LEAVE\n  status mismatch no longer kills the bus greenlet)\n- Replace `postinst.sh` with declarative `scripts/postinst.json`\n- Read device uuid from core (`get_device_uuid` / cleep.conf); peer header key remains `uuid`\n- Force-refresh ZRE `remoteaccess` header when `core.remoteaccess.update` is received (before bus broadcast)\n- Sync ZRE ``hostname`` header on ``parameters.hostname.update`` (clears stale peer name after rename)\n- Map core peer device info (`_get_peer_device_info`) to ZRE headers in the app; inventory stays in `CleepExternalBus`\n- Apply changes to new test stack (pylint)\n- Add black/isort pre-commit hooks (same setup as cleepapp-network)\n- Add `.codacy.yml` to ignore changelog markdownlint and AngularJS prettier noise\n- Drain up to 32 pending ZRE/pipe frames per module tick (`process_pending`)\n- Raise backend unit-test coverage to 100% (start/loopback, process_pending, peer headers, inbound commands)\n\n### Added\n\n- Refresh the peer `auth` header from inventory so desktop sees live HTTP basic-auth state (same cadence as `remoteaccess`)\n- Promote ``auth`` onto ``get_peers`` entries for LAN gateway catalogue\n- Force-refresh ZRE `auth` header on ``parameters.auth.update`` (before bus broadcast)\n- Apply inbound peer header events locally (`parameters.auth.update`, `parameters.hostname.update`, `core.remoteaccess.update`) so peer cache stays fresh without reconnect\n\n### Fixed\n\n- `get_bus_status` Returns docstring: add dict description before `::` so CleepDoc parses the format block (modbuild doc-check)\n- Fix shebang in `cleepbus.py`\n- Mark peers offline when the external bus stops (no EXIT after stop)\n- Cache hostname updates even when the bus is not running\n- Match network IP changes against the endpoint host exactly (not substring)\n- Tear down partial/loopback pyre starts; always stop before restart\n- Treat poll failures as bus death (restart discovery)\n- Ignore peers without uuid; reject peer sends when the bus is down\n- Accept integer command timeouts (coerce to float)\n- Config page: peer icon uses `md-primary`, handle RPC errors, loading empty states\n- Cover `get_mac_addresses` bytes decode and `stop()` `ZMQError` paths (drop extra `pragma: no cover` that tripped CI\u2019s 1-per-150 rule on `pyrebus.py`)",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 9.9,
       "country": null,
       "deps": [],
@@ -147,7 +147,7 @@
       },
       "version": "3.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/cleepbus/cleepapp_cleepbus_v3.0.0.zip",
-      "sha256": "9a47bec0f42013c878e4d9d3a879bca953fd858abf281ed09e4975a8f948221f"
+      "sha256": "8e82384f320e3c1902b95c923c35f0ec936ebae5319428a1e6e31d65bb9843db"
     },
     "developer": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
     }
   },
-  "update": 1797761880
+  "update": 1797785272
 }
