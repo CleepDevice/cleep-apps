@@ -63,7 +63,7 @@
       "board_requires": [],
       "category": "MEDIA",
       "changelog": "## [2.0.0] - 2026-12-14\n\n### Changed\n\n- Bump to 2.0.0 for Cleep \u2265 0.2.1 delivery\n- Replace postinst/postuninst shell scripts with declarative `scripts/postinst.json` and `scripts/postuninst.json`\n- Add black/isort pre-commit hooks, `.codacy.yml`, `pyproject.toml`, richer `.gitignore`\n- Raise `CommandError` / `InvalidParameter` instead of bare `Exception` for playbin/resource failures\n- Default apt deps slimmed to MP3 core: `python3-gst-1.0`, `plugins-base`, `plugins-ugly`, `gstreamer1.0-alsa` (drop `plugins-good` / `plugins-bad` from postinst)\n- Supported formats follow installed packs: MP3+Ogg by default; FLAC when `plugins-good` is installed\n\n### Added\n\n- Playlist crossfade via `CrossfadeEngine` (`set_crossfade` / config `crossfade_ms`)\n- UI setting for playlist crossfade duration\n- Config UI success toast after fade / crossfade save\n- Optional codec pack install (`plugins-good` / FLAC) from config UI with progress (`get_codec_packs`, `install_codec_pack`)\n\n### Fixed\n\n- `postinst.json`: drop optional `gstreamer1.0-tools` from apt list; set `apt_timeout: long` for GStreamer installs on slow ARM\n\n- Player dialog: volume slider, shuffle, remove track, and `$ctrl` bindings (legacy `audioplayerCtl` leftovers)\n- Players list subtitle artist/album string concatenation precedence\n- Playlist index drift on `add_track` / `remove_track`; hard cap at `MAX_PLAYLIST_TRACKS`\n- Playbin track changes force `playback.update` (EOS / duration / new track)\n- Auto-crossfade advances playlist index only after a successful transition; process errors no longer escape the module loop\n- `set_crossfade(0)` tears down live `CrossfadeEngine` instances (frees audio sink)\n- Crossfade: TAG/duration bus handling, short-track guard, freeze fade while paused, incoming EOS advances playlist\n- Players list pause/stop use the clicked player id; volume slider min matches backend (1\u2013100)\n- Metadata completeness no longer requires bitrate; previous on first track restarts current",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 9.9,
       "country": null,
       "deps": [],
@@ -87,7 +87,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/audioplayer/cleepapp_audioplayer_v2.0.0.zip",
-      "sha256": "f42484323d1150645848be07de9900d3ad7a5bb385a41dfc404e551ead10076f"
+      "sha256": "920b4cc865fc20cdcbafeb65d919ccbdae38af2171fa54b85b9cd79dd0180fa7"
     },
     "charts": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
     }
   },
-  "update": 1797785440
+  "update": 1797785535
 }
