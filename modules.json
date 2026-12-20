@@ -34,7 +34,7 @@
       "board_requires": [],
       "category": "APPLICATION",
       "changelog": "## [3.0.0] - 2026-12-06\n\n### Fixed\n- Repair unit test after security hardening\n- Allow `None` volumes in `set_volumes` (playback-only devices no longer fail validation)\n- Skip ALSA volume update when playback is `None` in bcm2835/USB drivers\n- Harden `select_device` restore when enabling the new driver fails\n- Fix typo in select-device error message\n- Drop blocking `sleep(5)` in `test_recording` (resource grant is async; sleep did not wait for completion)\n- Hide capture volume / test-recording controls when capture is unavailable\n- Match bcm2835 card names with `re.search` (ALSA desc may not start with the chip name)\n\n### Changed\n- Call `raspberry_pi_infos()` once during `_configure` (was probed three times)\n- Frontend: align `config-select` with primitive driver-name values and modern init/watch patterns\n- Frontend: merge playback + capture device lists in the device selector\n- USB driver: drop PulseAudio install; manage `snd-usb-audio` via CleepAudio blacklist\n- USB driver: use AudioDriver.refresh_card_name() on enable/config (USB hotplug)\n- USB driver: broader USB/UAC card detection and more resilient volume control/pattern selection\n- Add black/isort pre-commit hooks (same setup as cleepapp-system)\n- Raise backend unit-test coverage to 100% (`_configure` paths, USB volume pattern/device infos, resource handlers)\n- Add `.codacy.yml` to ignore Sphinx/docs, changelog markdownlint, and AngularJS prettier noise",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 9.9,
       "country": null,
       "deps": [],
@@ -56,7 +56,7 @@
       },
       "version": "3.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/audio/cleepapp_audio_v3.0.0.zip",
-      "sha256": "9420a13ebb788ec4a2145aac5573488ff26d6112944207898d6623fc826aaaa1"
+      "sha256": "159b13a50674354032617b84fcd0153ec398d316eb4a1a93c75c600c77dbe888"
     },
     "audioplayer": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
     }
   },
-  "update": 1797785294
+  "update": 1797785440
 }
