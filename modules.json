@@ -345,7 +345,7 @@
       "board_requires": [],
       "category": "APPLICATION",
       "changelog": "## [3.0.0] - 2026-12-06\n\n### Added\n\n- WPA3-Personal (SAE) wifi encryption support\n- Load wifi bootstrap config from `/boot/cleep-network.json` (fallback to `cleepwifi.conf`)\n- Add black/isort pre-commit hooks (same setup as cleepapp-system)\n- Add `.codacy.yml` to ignore Sphinx/docs, changelog markdownlint, and AngularJS prettier noise\n\n### Fixed\n\n- Wifi connection dialog X button cancels instead of connecting\n- Broken `</md>` tags and wrong encryption label in hidden-wifi dialog\n- Unsecured wifi connect no longer sends undefined password\n- Wireless networks map reset to `{}` (was `[]`) on config reload\n- Invert lock icon / tooltip for unsecured networks (`Unsecured`)\n- Fix shebang in `network.py` and drop leftover debug log marker\n- Use `cl-btn` `style` for wireless action buttons (design system)\n- Raise `CommandError` when wifi/wired reconfigure fails (no more false success toasts)\n- Reconfigure wifi interfaces after runtime country update\n- Atomic wifi scan cache swap + deepcopy `networkstatus` in module config\n- Wired save: 30s RPC timeout, loading toast, and config reload\n- Bind `networkLoading` to scan/hidden buttons and list actions (anti double-click)\n- Wifi `connecting...` label only on the SSID being connected\n- Null-safe network status / signal tooltip; deregister config watchers on destroy\n- Typos: occurred / temporarily / resources\n\n### Changed\n\n- Rename README to cleepapp-network\n- Raise backend unit-test coverage to 100% (WPA3 helpers, `_configure`/`_on_start` country paths, password-update failures)",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 9.5,
       "country": null,
       "deps": [],
@@ -368,7 +368,7 @@
       },
       "version": "3.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/network/cleepapp_network_v3.0.0.zip",
-      "sha256": "5992f05a2df9af33ba04c88692e110a556cc00676bd48a8df84710511a7dee45"
+      "sha256": "c004c8d8dda84bed6c3aaaaffddca94432041496e58cf240dc622cdce314ec6c"
     },
     "ngrok": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
     }
   },
-  "update": 1797786003
+  "update": 1797786224
 }
