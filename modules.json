@@ -632,7 +632,42 @@
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/freemobilesms/cleepapp_freemobilesms_v2.0.0.zip",
       "sha256": "389d25eebd69d5e7dca0ea74b8f8779eb73d4f8cd7fc6c45b1918e1b672d87e5"
+    },
+    "christmastree": {
+      "author": "Cleep",
+      "board_requires": [],
+      "category": "HOBBY",
+      "changelog": "## [1.0.0] - 2026-12-13\n\n### Added\n\n- Option to restore last on/off after a Cleep restart (default on); UI stays in sync with the LEDs\n\n### Fixed\n\n- Startup no longer leaves the tree off while the UI still shows on (schedule time unavailable, or power not reapplied)\n- Startup with schedule already in the ON window and `enabled=True` now paints the LEDs (schedule only toggled on state *changes*, so boot stayed dark after `Apa102Tree.open()`)\n- Document `set_schedule` time and weekday dictionaries so publication documentation checks pass",
+      "compat": "cleep<=0.2.2",
+      "confidence": 9.2,
+      "country": null,
+      "deps": [
+        "gpios"
+      ],
+      "description": "RGB Christmas Tree",
+      "icon": "pine-tree",
+      "label": "Christmastree",
+      "longdescription": "Drive The Pi Hut RGB Xmas Tree HATwith on/off, solid colour, brightness, animated modes and a daily schedule.",
+      "price": 0,
+      "quality": 9.45,
+      "tags": [
+        "christmas",
+        "xmas",
+        "tree",
+        "led",
+        "hat",
+        "apa102"
+      ],
+      "urls": {
+        "bugs": "https://github.com/CleepDevice/cleepapp-christmastree/issues",
+        "help": null,
+        "info": "https://github.com/CleepDevice/cleepapp-christmastree",
+        "site": "https://thepihut.com/products/3d-rgb-xmas-tree-for-raspberry-pi"
+      },
+      "version": "1.0.0",
+      "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/christmastree/cleepapp_christmastree_v1.0.0.zip",
+      "sha256": "93adf0cadb71d5d7fdfff9a73b9cb5e79fa8e1872353e124cd935026336284b0"
     }
   },
-  "update": 1797789112
+  "update": 1797790743
 }
