@@ -94,7 +94,7 @@
       "board_requires": [],
       "category": "APPLICATION",
       "changelog": "## [2.0.0] - 2026-12-12\n\n### Changed\n\n- Store charts database under `APP_STORAGE_PATH` (Cleep 0.2.x filesystem sandbox) instead of `/etc/cleep/charts`\n- Bump to 2.0.0 for Cleep 0.2.1 delivery\n- Add black/isort pre-commit hooks and `.codacy.yml` (same setup as other apps)\n- Downsample chart series in SQL (time-bucket `AVG`, optional `max_points`) instead of post-fetch numpy averaging\n- Drop numpy runtime dependency\n\n### Added\n\n- Migrate existing `/etc/cleep/charts/charts.db` into app storage on first configure\n- Composite `(uuid, timestamp)` indexes on data tables\n\n### Fixed\n\n- Listen for `core.device.deleted` (keep legacy `system.device.delete`) so device removal purges chart series again\n- Docs: `get_data` options marked optional with default\n- Stop blocking event bus with `sleep(1)` when storing boolean chart edges\n- Deleting an unknown device no longer raises when purging chart data\n- Frontend: multibar / pie data shaping, toast injection, null `options`, custom range, dialog markup\n- Frontend: chart load failures use toast errors (no `console.error`); drop unused `charts.dialog.html` (inline `chartButton` template)\n- Legacy DB migration uses `self.cleep_filesystem.copy` / `mkdirs` (modcheckfilesystem)",
-      "compat": "cleep<=0.2.1",
+      "compat": "cleep<=0.2.2",
       "confidence": 9.6,
       "country": null,
       "deps": [],
@@ -118,7 +118,7 @@
       },
       "version": "2.0.0",
       "download": "https://raw.githubusercontent.com/CleepDevice/cleep-apps/main/apps/charts/cleepapp_charts_v2.0.0.zip",
-      "sha256": "53c85daba48c30454fe27f69e9749e50de96dde5fd94fd59370f38b85688556c"
+      "sha256": "6b07afbb0661e65d658a03f882792690bd2dc2d3f21daa854adddf24dab9d3a8"
     },
     "cleepbus": {
       "author": "Cleep",
@@ -634,5 +634,5 @@
       "sha256": "4a723fbbab6ba3a330d81491263bc75ac66e8b988620a941ff6c2d3c5a5f5a84"
     }
   },
-  "update": 1797785682
+  "update": 1797785817
 }
